@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
-  <title>Inspection Media — Record 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection Media — Record 10-01</title>
 
   <style>
     :root {
       color-scheme: dark;
+      --background: #303030;
+      --panel: #3a3a3a;
+      --panel-strong: #252525;
+      --text: #f2f2f2;
+      --muted: #c9c9c9;
+      --border: #595959;
+      --accent: #d7d7d7;
     }
 
     * {
@@ -21,9 +25,13 @@
     body {
       margin: 0;
       min-height: 100%;
-      background: #303030;
-      color: #f2f2f2;
+      background: var(--background);
+      color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
     }
 
     main {
@@ -31,24 +39,32 @@
       padding: 14px;
     }
 
+    header {
+      margin-bottom: 16px;
+    }
+
     h1 {
-      margin: 0 0 6px;
-      font-size: 19px;
+      margin: 0 0 5px;
+      font-size: 20px;
       font-weight: 600;
     }
 
     .subtitle {
-      margin: 0 0 18px;
-      color: #c8c8c8;
+      margin: 0;
+      color: var(--muted);
       font-size: 13px;
     }
 
-    section {
-      margin-bottom: 22px;
+    .media-card {
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--panel);
     }
 
     h2 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 15px;
       font-weight: 600;
     }
@@ -58,11 +74,12 @@
     img {
       display: block;
       width: 100%;
-      border-radius: 4px;
+      max-width: 100%;
+      border-radius: 5px;
     }
 
     video {
-      max-height: 380px;
+      max-height: 360px;
       background: #000;
     }
 
@@ -73,96 +90,128 @@
     img {
       height: auto;
       object-fit: contain;
-      background: #202020;
+      background: var(--panel-strong);
     }
 
-    .links {
-      padding-top: 12px;
-      border-top: 1px solid #555;
+    .help {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
     }
 
-    a {
-      display: block;
-      margin: 8px 0;
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: 1px solid #858585;
+      border-radius: 5px;
       color: #ffffff;
-      text-decoration: underline;
+      background: #474747;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .button-link:hover,
+    .button-link:focus {
+      background: #555555;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    footer {
+      padding-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
     }
   </style>
 </head>
 
 <body>
   <main>
-    <h1>Inspection Media</h1>
-    <p class="subtitle">Record ID: 2</p >
+    <header>
+      <h1>Inspection Media</h1>
+      <p class="subtitle">Record ID: 10-01</p>
+    </header>
 
-    <section>
-      <h2>Video preview</h2>
-
+    <section class="media-card" aria-labelledby="video-heading">
+      <h2 id="video-heading">Inspection video</h2>
       <video controls preload="metadata" playsinline>
         <source
-          src="https://wpv-chan.github.io/polyu_assets/media/2/video.mp4"
+          src="https://wpv-chan.github.io/polyu_assets/SnakeDemo/video_target.mp4"
           type="video/mp4"
         >
-
         Your browser cannot play this video.
       </video>
-    </section>
-
-    <section>
-      <h2>Acoustic recording</h2>
-
-      <audio controls preload="metadata">
-        <source
-          src="https://wpv-chan.github.io/polyu_assets/media/2/audio.mp3"
-          type="audio/mpeg"
-        >
-
-        Your browser cannot play this audio.
-      </audio>
-    </section>
-
-    <section>
-      <h2>Inspection screenshot</h2>
-
       <a
-        href=" "
+        class="button-link full-width"
+        href="https://wpv-chan.github.io/polyu_assets/SnakeDemo/video_target.mp4"
         target="_blank"
-        rel="noopener"
-      >
-        <img
-          src="https://wpv-chan.github.io/polyu_assets/media/2/screenshot.jpg"
-          alt="Inspection screenshot for Record 2"
-        >
-      </a >
-    </section>
-
-    <section class="links">
-      <h2>Open original media</h2>
-
-      <a
-        href="https://wpv-chan.github.io/polyu_assets/media/2/video.mp4"
-        target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
       >
         Open video in a new tab
-      </a >
+      </a>
+    </section>
 
+    <section class="media-card" aria-labelledby="audio-heading">
+      <h2 id="audio-heading">Acoustic recording</h2>
+      <audio controls preload="metadata">
+        <source
+          src="https://wpv-chan.github.io/polyu_assets/SnakeDemo/audio_target.wav"
+          type="audio/wav"
+        >
+        Your browser cannot play this audio.
+      </audio>
       <a
-        href="https://wpv-chan.github.io/polyu_assets/media/2/audio.mp3"
+        class="button-link full-width"
+        href="https://wpv-chan.github.io/polyu_assets/SnakeDemo/audio_target.wav"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
       >
         Open audio in a new tab
-      </a >
-
-      <a
-        href="https://wpv-chan.github.io/polyu_assets/media/2/screenshot.jpg"
-        target="_blank"
-        rel="noopener"
-      >
-        Open full-size screenshot
-      </a >
+      </a>
     </section>
+
+    <section class="media-card" aria-labelledby="screenshot-heading">
+      <h2 id="screenshot-heading">Inspection screenshot</h2>
+      <a
+        href="https://wpv-chan.github.io/polyu_assets/SnakeDemo/Screenshot.jpg"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="https://wpv-chan.github.io/polyu_assets/SnakeDemo/Screenshot.jpg"
+          alt="Inspection screenshot for Record 10-01"
+        >
+      </a>
+      <p class="help">Click the image to open the full-size screenshot.</p>
+    </section>
+
+    <section class="media-card" aria-labelledby="report-heading">
+      <h2 id="report-heading">Inspection report</h2>
+      <p class="help">
+        The report is provided as a Microsoft Word document and will open or download in a new tab, depending on the browser settings.
+      </p>
+      <a
+        class="button-link full-width"
+        href="https://wpv-chan.github.io/polyu_assets/SnakeDemo/InspectionReport.doc"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open inspection report
+      </a>
+    </section>
+
+    <footer>
+      If an embedded preview does not load, use the corresponding “Open in a new tab” link.
+    </footer>
   </main>
 </body>
 </html>
