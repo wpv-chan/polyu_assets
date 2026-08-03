@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyU and LSGS Header Logos</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #353535;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      box-sizing: border-box;
+      padding: 8px 18px;
+    }
+
+    #logo {
+      width: min(100%, 980px);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    #logo svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="logo" aria-label="PolyU and LSGS logos"></div>
+
+  <script>
+    const parts = [
+      "logo_part_1.txt",
+      "logo_part_2.txt",
+      "logo_part_3.txt",
+      "logo_part_4.txt"
+    ];
+
+    Promise.all(parts.map((path) => fetch(path).then((response) => {
+      if (!response.ok) throw new Error(`Unable to load ${path}`);
+      return response.text();
+    })))
+      .then((chunks) => {
+        const svg = atob(chunks.join(""));
+        document.getElementById("logo").innerHTML = svg;
+      })
+      .catch((error) => {
+        document.getElementById("logo").textContent = error.message;
+      });
+  </script>
+</body>
+</html>
