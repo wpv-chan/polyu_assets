@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Secure access to PolyU inspection media records.">
+  <meta name="description" content="PolyU inspection media arranged by record.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src https://polyuit-my.sharepoint.com https://login.microsoftonline.com; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <meta name="theme-color" content="#181719">
+  <meta name="theme-color" content="#191919">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Inspection Media Records">
-  <meta property="og:description" content="Secure access to PolyU inspection media records.">
+  <meta property="og:description" content="PolyU inspection media arranged by record.">
   <meta property="og:url" content="https://wpv-chan.github.io/polyu_assets/media/">
   <meta property="og:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Inspection Media Records">
-  <meta name="twitter:description" content="Secure access to PolyU inspection media records.">
+  <meta name="twitter:description" content="PolyU inspection media arranged by record.">
   <meta name="twitter:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png">
   <link rel="canonical" href="https://wpv-chan.github.io/polyu_assets/media/">
   <link rel="stylesheet" href="./styles.css">
@@ -33,27 +33,26 @@
   </header>
   <main id="main" class="catalog-shell">
     <section class="catalog-hero">
-      <p class="eyebrow">Inspection archive</p>
-      <h1>Inspection media<br><span>by record.</span></h1>
-      <p class="hero-copy">Select a record to open its approved media links. Pages display record identifiers only.</p>
+      <div>
+        <h1>Inspection Media</h1>
+        <p class="hero-copy">Approved media files arranged by record.</p>
+      </div>
       <div class="summary-strip" aria-label="Collection summary">
-        <div><strong id="record-count">29</strong><span>records</span></div>
-        <div><strong id="file-count">98</strong><span>media files</span></div>
-        <div><strong>PolyU</strong><span>sign-in required</span></div>
+        <span><strong id="record-count">29</strong> records</span>
+        <span><strong id="file-count">98</strong> media files</span>
+        <span>PolyU sign-in required</span>
       </div>
     </section>
 
     <section class="catalog-content" aria-labelledby="records-heading">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Available records</p>
-          <h2 id="records-heading">Choose a record</h2>
-        </div>
+        <h2 id="records-heading">Records</h2>
         <label class="record-filter">
-          <span>Find record</span>
-          <input id="record-filter" type="search" inputmode="numeric" autocomplete="off" placeholder="e.g. 10" aria-controls="record-grid">
+          <span class="visually-hidden">Find record</span>
+          <input id="record-filter" type="search" inputmode="numeric" autocomplete="off" placeholder="Find record" aria-controls="record-grid">
         </label>
       </div>
+      <div class="record-list-head" aria-hidden="true"><span>Record</span><span>Available media</span><span></span></div>
       <div id="record-grid" class="record-grid" aria-live="polite"></div>
       <p id="empty-state" class="empty-state" hidden>No matching record is available.</p>
       <noscript><p class="error-note">JavaScript is required to list the media records.</p></noscript>
