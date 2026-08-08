@@ -4,6 +4,7 @@ import process from "node:process";
 
 const REPOSITORY_ROOT = path.resolve(import.meta.dirname, "..");
 const OUTPUT_ROOT = path.join(REPOSITORY_ROOT, "media");
+const PUBLIC_ASSET_VERSION = "20260808-business";
 const EXPECTED_RECORD_IDS = [
   ...Array.from({ length: 15 }, (_, index) => index + 1),
   ...Array.from({ length: 14 }, (_, index) => index + 20),
@@ -224,15 +225,15 @@ function commonHead({ title, description, canonicalUrl, assetPrefix }) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png">
+  <meta property="og:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png?v=${PUBLIC_ASSET_VERSION}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png">
+  <meta name="twitter:image" content="https://wpv-chan.github.io/polyu_assets/media/og.png?v=${PUBLIC_ASSET_VERSION}">
   <link rel="canonical" href="${canonicalUrl}">
-  <link rel="stylesheet" href="${assetPrefix}styles.css">
-  <script defer src="${assetPrefix}data.js"></script>
-  <script defer src="${assetPrefix}app.js"></script>
+  <link rel="stylesheet" href="${assetPrefix}styles.css?v=${PUBLIC_ASSET_VERSION}">
+  <script defer src="${assetPrefix}data.js?v=${PUBLIC_ASSET_VERSION}"></script>
+  <script defer src="${assetPrefix}app.js?v=${PUBLIC_ASSET_VERSION}"></script>
   <title>${title}</title>`;
 }
 
