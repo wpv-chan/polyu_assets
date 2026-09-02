@@ -4,10 +4,10 @@ import process from "node:process";
 
 const REPOSITORY_ROOT = path.resolve(import.meta.dirname, "..");
 const OUTPUT_ROOT = path.join(REPOSITORY_ROOT, "media");
-const PUBLIC_ASSET_VERSION = "20260808-business";
+const PUBLIC_ASSET_VERSION = "20260902-data-refresh";
 const EXPECTED_RECORD_IDS = [
   ...Array.from({ length: 15 }, (_, index) => index + 1),
-  ...Array.from({ length: 14 }, (_, index) => index + 20),
+  ...Array.from({ length: 19 }, (_, index) => index + 20),
 ];
 const TYPE_ORDER = new Map([
   ["video", 0],
@@ -43,8 +43,8 @@ function loadEmbedMetadata(metadataPath) {
   }
 
   const metadata = JSON.parse(fs.readFileSync(metadataPath, "utf8").replace(/^\uFEFF/, ""));
-  if (!Array.isArray(metadata.items) || metadata.items.length !== 57) {
-    throw new Error(`Expected 57 SharePoint iframe entries, found ${metadata.items?.length ?? 0}.`);
+  if (!Array.isArray(metadata.items)) {
+    throw new Error("SharePoint iframe metadata must contain an items array.");
   }
 
   const embedUrlByShareUrl = new Map();
@@ -156,24 +156,21 @@ function loadManifest(manifestPath, embedUrlByShareUrl) {
     if (!GENERIC_LABEL.test(label)) {
       throw new Error(`Non-generic page label on CSV row ${rowIndex + 2}: ${label}`);
     }
-    if (!url.startsWith("https://polyuit-my.sharepoint.com/")) {
+    const pending = url.length === 0;
+    if (!pending && !url.startsWith("https://polyuit-my.sharepoint.com/")) {
       throw new Error(`Unexpected OneDrive URL on CSV row ${rowIndex + 2}.`);
     }
     if (!source.link_status.trim()) {
       throw new Error(`Missing link status on CSV row ${rowIndex + 2}.`);
     }
 
-    const embedUrl = ["video", "audio"].includes(mediaType) ? embedUrlByShareUrl.get(url) : undefined;
-    if (["video", "audio"].includes(mediaType) && !embedUrl) {
+    const embedUrl = !pending && ["video", "audio"].includes(mediaType) ? embedUrlByShareUrl.get(url) : undefined;
+    if (!pending && ["video", "audio"].includes(mediaType) && !embedUrl) {
       throw new Error(`Missing SharePoint iframe URL on CSV row ${rowIndex + 2}.`);
     }
 
-    return { recordId, type: mediaType, label, url, embedUrl };
+    return { recordId, type: mediaType, label, url, embedUrl, pending };
   });
-
-  if (manifestRows.length !== 98) {
-    throw new Error(`Expected 98 manifest rows, found ${manifestRows.length}.`);
-  }
 
   const grouped = new Map(EXPECTED_RECORD_IDS.map((recordId) => [recordId, []]));
   for (const row of manifestRows) {
@@ -184,16 +181,21 @@ function loadManifest(manifestPath, embedUrlByShareUrl) {
     if (row.embedUrl) {
       media.embedUrl = row.embedUrl;
     }
+    if (row.pending) {
+      media.pending = true;
+      delete media.url;
+    }
     grouped.get(row.recordId).push(media);
   }
 
   const foundRecordIds = [...new Set(manifestRows.map((row) => row.recordId))].sort((a, b) => a - b);
   if (JSON.stringify(foundRecordIds) !== JSON.stringify(EXPECTED_RECORD_IDS)) {
-    throw new Error(`Publishable record set does not match the expected 29 records: ${foundRecordIds.join(", ")}`);
+    throw new Error(`Publishable record set does not match the expected records: ${foundRecordIds.join(", ")}`);
   }
 
-  const uniqueUrls = new Set(manifestRows.map((row) => row.url));
-  if (uniqueUrls.size !== manifestRows.length) {
+  const linkedRows = manifestRows.filter((row) => row.url);
+  const uniqueUrls = new Set(linkedRows.map((row) => row.url));
+  if (uniqueUrls.size !== linkedRows.length) {
     throw new Error("The manifest contains duplicate OneDrive URLs.");
   }
 
@@ -246,9 +248,10 @@ function brandHeader({ logoPath, catalogPath }) {
   </header>`;
 }
 
-function catalogHtml() {
+function catalogHtml(records) {
   const title = "Inspection Media Records";
   const description = "PolyU inspection media arranged by record.";
+  const fileCount = records.reduce((total, record) => total + record.media.length, 0);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -269,8 +272,8 @@ ${brandHeader({ logoPath: "../polyu_lsgi_logo_lighttext.svg", catalogPath: "./" 
         <p class="hero-copy">Approved media files arranged by record.</p>
       </div>
       <div class="summary-strip" aria-label="Collection summary">
-        <span><strong id="record-count">29</strong> records</span>
-        <span><strong id="file-count">98</strong> media files</span>
+        <span><strong id="record-count">${records.length}</strong> records</span>
+        <span><strong id="file-count">${fileCount}</strong> media files</span>
         <span>PolyU sign-in required</span>
       </div>
     </section>
@@ -1475,6 +1478,14 @@ h1 span {
   font-size: 15px;
 }
 
+.media-link.pending,
+.media-link.pending:hover {
+  cursor: default;
+  border-color: #383838;
+  background: #202020;
+  color: #8a8a8a;
+}
+
 .access-note {
   margin-top: 12px;
   padding: 14px 16px;
@@ -1733,19 +1744,23 @@ const appScript = `(() => {
       const description = document.createElement("p");
       description.textContent = helperText[item.type];
 
-      const link = document.createElement("a");
-      link.className = "media-link";
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.referrerPolicy = "no-referrer";
-      link.setAttribute("aria-label", openText[item.type] + " for Record " + record.id + " in a new tab");
-
       const linkText = document.createElement("span");
-      linkText.textContent = openText[item.type];
       const arrow = document.createElement("span");
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
+      const link = document.createElement(item.pending ? "span" : "a");
+      link.className = "media-link" + (item.pending ? " pending" : "");
+      if (item.pending) {
+        linkText.textContent = "OneDrive link pending";
+        arrow.textContent = "—";
+      } else {
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.referrerPolicy = "no-referrer";
+        link.setAttribute("aria-label", openText[item.type] + " for Record " + record.id + " in a new tab");
+        linkText.textContent = openText[item.type];
+        arrow.textContent = "↗";
+      }
       link.append(linkText, arrow);
 
       content.append(badge, heading, description, link);
@@ -1774,7 +1789,7 @@ function writeGeneratedFiles(records) {
   fs.writeFileSync(path.join(OUTPUT_ROOT, "styles.css"), styles, "utf8");
   fs.writeFileSync(path.join(OUTPUT_ROOT, "app.js"), appScript, "utf8");
   fs.writeFileSync(path.join(OUTPUT_ROOT, "data.js"), dataScript, "utf8");
-  fs.writeFileSync(path.join(OUTPUT_ROOT, "index.html"), catalogHtml(), "utf8");
+  fs.writeFileSync(path.join(OUTPUT_ROOT, "index.html"), catalogHtml(records), "utf8");
 
   for (const record of records) {
     const recordDirectory = path.join(OUTPUT_ROOT, String(record.id));
@@ -1789,4 +1804,4 @@ const records = loadManifest(manifestPath, embedUrlByShareUrl);
 writeGeneratedFiles(records);
 
 const fileCount = records.reduce((total, record) => total + record.media.length, 0);
-process.stdout.write(`Generated ${records.length} record pages with ${fileCount} OneDrive links in ${OUTPUT_ROOT}\n`);
+process.stdout.write(`Generated ${records.length} record pages with ${fileCount} media items in ${OUTPUT_ROOT}\n`);

@@ -1121,6 +1121,14 @@ h1 span {
   font-size: 15px;
 }
 
+.media-link.pending,
+.media-link.pending:hover {
+  cursor: default;
+  border-color: #383838;
+  background: #202020;
+  color: #8a8a8a;
+}
+
 .access-note {
   margin-top: 12px;
   padding: 14px 16px;

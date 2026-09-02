@@ -87,8 +87,8 @@ function main() {
   const { inputPath, outputPath } = parseArguments(process.argv.slice(2));
   const source = JSON.parse(fs.readFileSync(inputPath, "utf8").replace(/^\uFEFF/, ""));
 
-  if (!Array.isArray(source.results) || source.results.length !== 98) {
-    throw new Error(`Expected 98 OneDrive result rows, found ${source.results?.length ?? 0}.`);
+  if (!Array.isArray(source.results) || source.results.length === 0) {
+    throw new Error("OneDrive results must contain at least one row.");
   }
 
   const knownUniqueId = driveItemIdToUniqueId("01JL5JKG5UO72K2EAKGZBZDLFRN3R5OL3J");
@@ -97,8 +97,8 @@ function main() {
   }
 
   const mediaRows = source.results.filter((row) => ["video", "audio"].includes(row.media_type));
-  if (mediaRows.length !== 57) {
-    throw new Error(`Expected 57 video/audio rows, found ${mediaRows.length}.`);
+  if (mediaRows.length === 0) {
+    throw new Error("No video/audio rows were found in the OneDrive results.");
   }
 
   const items = mediaRows.map((row) => {
@@ -117,7 +117,7 @@ function main() {
     };
   });
 
-  if (new Set(items.map((item) => item.embed_url)).size !== 57) {
+  if (new Set(items.map((item) => item.embed_url)).size !== items.length) {
     throw new Error("The derived SharePoint iframe URLs are not unique.");
   }
 

@@ -137,19 +137,23 @@
       const description = document.createElement("p");
       description.textContent = helperText[item.type];
 
-      const link = document.createElement("a");
-      link.className = "media-link";
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.referrerPolicy = "no-referrer";
-      link.setAttribute("aria-label", openText[item.type] + " for Record " + record.id + " in a new tab");
-
       const linkText = document.createElement("span");
-      linkText.textContent = openText[item.type];
       const arrow = document.createElement("span");
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
+      const link = document.createElement(item.pending ? "span" : "a");
+      link.className = "media-link" + (item.pending ? " pending" : "");
+      if (item.pending) {
+        linkText.textContent = "OneDrive link pending";
+        arrow.textContent = "—";
+      } else {
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.referrerPolicy = "no-referrer";
+        link.setAttribute("aria-label", openText[item.type] + " for Record " + record.id + " in a new tab");
+        linkText.textContent = openText[item.type];
+        arrow.textContent = "↗";
+      }
       link.append(linkText, arrow);
 
       content.append(badge, heading, description, link);

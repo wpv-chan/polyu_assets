@@ -692,6 +692,116 @@ window.SNAKE_MEDIA_DATA = {
           "url": "https://polyuit-my.sharepoint.com/:b:/g/personal/j1wan_polyu_edu_hk/IQDvWOziecB8QaB7pEcVbLvJAY7IAZZOIBXBq40ZRYY4-3k"
         }
       ]
+    },
+    {
+      "id": 34,
+      "media": [
+        {
+          "type": "video",
+          "label": "Inspection video",
+          "pending": true
+        },
+        {
+          "type": "audio",
+          "label": "Acoustic recording",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "media": [
+        {
+          "type": "video",
+          "label": "Inspection video",
+          "pending": true
+        },
+        {
+          "type": "audio",
+          "label": "Acoustic recording",
+          "pending": true
+        },
+        {
+          "type": "document",
+          "label": "Reference document",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "media": [
+        {
+          "type": "video",
+          "label": "Inspection video",
+          "pending": true
+        },
+        {
+          "type": "audio",
+          "label": "Acoustic recording",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "media": [
+        {
+          "type": "video",
+          "label": "Inspection video",
+          "pending": true
+        },
+        {
+          "type": "audio",
+          "label": "Acoustic recording",
+          "pending": true
+        },
+        {
+          "type": "image",
+          "label": "Image 1",
+          "pending": true
+        },
+        {
+          "type": "image",
+          "label": "Image 2",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "media": [
+        {
+          "type": "video",
+          "label": "Inspection video",
+          "pending": true
+        },
+        {
+          "type": "audio",
+          "label": "Acoustic recording",
+          "pending": true
+        },
+        {
+          "type": "image",
+          "label": "Image 1",
+          "pending": true
+        },
+        {
+          "type": "image",
+          "label": "Image 2",
+          "pending": true
+        },
+        {
+          "type": "image",
+          "label": "Image 3",
+          "pending": true
+        },
+        {
+          "type": "document",
+          "label": "Inspection report",
+          "pending": true
+        }
+      ]
     }
   ]
 };
